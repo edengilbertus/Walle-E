@@ -7,5 +7,4 @@ import kotlinx.serialization.Serializable
 data class NetworkPurchasableProductIds(
     @SerialName("appStore") val appStoreProductId: String,
     @SerialName("playStore") val googlePlayProductId: String,
-    @SerialName("revenueCat") val revenueCatEntitlementId: String,
 )

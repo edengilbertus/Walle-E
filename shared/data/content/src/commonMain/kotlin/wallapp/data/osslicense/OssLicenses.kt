@@ -38,7 +38,6 @@ object OssLicenses {
         OssLicense("lottie-android", "Apache 2.0", licenseUrl = "https://github.com/airbnb/lottie-android/blob/master/LICENSE"),
         OssLicense("material-components-android", "Apache 2.0", licenseUrl = "https://github.com/material-components/material-components-android/blob/master/LICENSE"),
         OssLicense("okhttp", "Apache 2.0", licenseUrl = "https://github.com/square/okhttp/blob/master/LICENSE.txt"),
-        OssLicense("purchases-android", "MIT License", licenseUrl = "https://github.com/RevenueCat/purchases-android/blob/main/LICENSE"),
         OssLicense("timber", "Apache 2.0", licenseUrl = "https://github.com/JakeWharton/timber/blob/trunk/LICENSE.txt"),
         OssLicense("zip4j", "Apache 2.0", licenseUrl = "https://github.com/srikanth-lingala/zip4j/blob/master/LICENSE"),
     )
@@ -63,7 +62,6 @@ object OssLicenses {
         OssLicense("lottie-ios", "Apache 2.0", licenseUrl = "https://github.com/airbnb/lottie-ios/blob/master/LICENSE"),
         OssLicense("nanopb", "zlib", licenseUrl = "https://github.com/nanopb/nanopb/blob/master/LICENSE.txt"),
         OssLicense("promises", "Apache 2.0", licenseUrl = "https://github.com/google/promises/blob/master/LICENSE"),
-        OssLicense("purchases-ios", "MIT", licenseUrl = "https://github.com/RevenueCat/purchases-ios/blob/main/LICENSE"),
     )
 
 

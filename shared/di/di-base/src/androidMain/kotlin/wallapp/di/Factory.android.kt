@@ -51,13 +51,6 @@ import wallapp.auth.firebase.FirebaseAuthManagerNoOp
 import wallapp.auth.google.GoogleAuthManager
 import wallapp.auth.google.GoogleAuthManagerAndroid
 import wallapp.billing.BillingManager
-import wallapp.billing.BillingManagerRevenueCatAndroid
-import wallapp.billing.revenuecat.RevenueCatManager
-import wallapp.billing.revenuecat.RevenueCatManagerAndroid
-import wallapp.billing.revenuecat.RevenueCatManagerNoOp
-import wallapp.billing.revenuecat.RevenueCatUserManager
-import wallapp.billing.revenuecat.RevenueCatUserManagerAndroid
-import wallapp.billing.revenuecat.RevenueCatUserManagerNoOp
 import wallapp.buildconfig.BuildConfig
 import wallapp.buildconfig.BuildConfigDefault
 import wallapp.coroutine.CoroutineContexts
@@ -159,11 +152,7 @@ import wallapp.remotepaywall.RemotePaywallEventManagerDefault
 import wallapp.remotepaywall.RemotePaywallEventManagerDemo
 import wallapp.remotepaywall.RemotePaywallEventRepository
 import wallapp.remotepaywall.RemotePaywallEventRepositoryNoOp
-import wallapp.remotepaywall.RemotePaywallEventRepositoryRevenueCat
-import wallapp.remotepaywall.RemotePaywallInitializer
-import wallapp.remotepaywall.RemotePaywallManager
-import wallapp.remotepaywall.RemotePaywallManagerNoOp
-import wallapp.remotepaywall.RemotePaywallManagerRevenueCatAndroid
+
 import wallapp.runmode.isApp
 import wallapp.runmode.isNotApp
 import wallapp.runmode.isTest
@@ -320,8 +309,6 @@ object FactoryAndroid : FactoryCommon() {
     }
 
     override fun billingManager(scope: Scope): BillingManager {
-        return if (canConfigureRevenueCat(scope)) {
-            scope.get<BillingManagerRevenueCatAndroid>()
         } else {
             scope.get<BillingManager>(NamedScope.BillingManagerFallback)
         }
@@ -688,15 +675,12 @@ object FactoryAndroid : FactoryCommon() {
     }
 
     override fun remotePaywallManager(scope: Scope): RemotePaywallManager {
-        return if (canConfigureRevenueCatPaywalls(scope)) {
-            RemotePaywallManagerRevenueCatAndroid()
         } else {
             RemotePaywallManagerNoOp
         }
     }
 
     override fun remotePaywallEventManager(scope: Scope): RemotePaywallEventManager {
-        return if (canConfigureRevenueCatPaywalls(scope)) {
             scope.get<RemotePaywallEventManagerDefault>()
         } else {
             RemotePaywallEventManagerDemo(
@@ -709,28 +693,9 @@ object FactoryAndroid : FactoryCommon() {
     }
 
     override fun remotePaywallEventRepository(scope: Scope): RemotePaywallEventRepository {
-        return if (canConfigureRevenueCatPaywalls(scope)) {
-            RemotePaywallEventRepositoryRevenueCat
-        } else {
-            RemotePaywallEventRepositoryNoOp
-        }
+        return RemotePaywallEventRepositoryNoOp
     }
 
-    override fun revenueCatManager(scope: Scope): RevenueCatManager {
-        return if (canConfigureRevenueCat(scope)) {
-            scope.get<RevenueCatManagerAndroid>()
-        } else {
-            scope.get<RevenueCatManagerNoOp>()
-        }
-    }
-
-    override fun revenueCatUserManager(scope: Scope): RevenueCatUserManager {
-        return if (canConfigureRevenueCat(scope)) {
-            scope.get<RevenueCatUserManagerAndroid>()
-        } else {
-            scope.get<RevenueCatUserManagerNoOp>()
-        }
-    }
 
     override fun rewardAdConfig(scope: Scope): RewardAdConfig {
         return RewardAdConfigDefault(scope.get(), scope.get(), scope.get(), scope.get(NamedScope.CoroutineScopeMain))
@@ -838,4 +803,31 @@ object FactoryAndroid : FactoryCommon() {
             scope.get<WindowFrameManagerAndroid>()
         }
     }
+}
+}: WallpaperImageCache {
+        return WallpaperImageCacheAndroid(scope.get(), scope.get(), scope.get(NamedScope.CoroutineScopeIo), scope.get())
+    }
+
+    override fun windowFrameManager(scope: Scope): WindowFrameManager {
+        return if (runMode.isNotApp) {
+            WindowFrameManagerNoOp
+        } else {
+            scope.get<WindowFrameManagerAndroid>()
+        }
+    }
+}
+}}
+}: WallpaperImageCache {
+        return WallpaperImageCacheAndroid(scope.get(), scope.get(), scope.get(NamedScope.CoroutineScopeIo), scope.get())
+    }
+
+    override fun windowFrameManager(scope: Scope): WindowFrameManager {
+        return if (runMode.isNotApp) {
+            WindowFrameManagerNoOp
+        } else {
+            scope.get<WindowFrameManagerAndroid>()
+        }
+    }
+}
+}}
 }

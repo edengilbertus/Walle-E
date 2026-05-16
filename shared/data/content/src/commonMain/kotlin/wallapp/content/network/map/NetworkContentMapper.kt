@@ -131,9 +131,8 @@ class NetworkContentMapper {
 
     val NetworkPurchasableProductIds.purchasableProductIds: PurchasableProductIds
         get() = PurchasableProductIds(
-            appStoreProductId = BillingProductId.from(appStoreProductId, revenueCatEntitlementId),
-            googlePlayProductId = BillingProductId.from(googlePlayProductId, revenueCatEntitlementId),
-            revenueCatEntitlementId = revenueCatEntitlementId,
+            appStoreProductId = BillingProductId.from(appStoreProductId),
+            googlePlayProductId = BillingProductId.from(googlePlayProductId),
         )
 
     fun NetworkCategory.toWallpaperCategory(previewRemix: NetworkWallpaper): WallpaperCategory {

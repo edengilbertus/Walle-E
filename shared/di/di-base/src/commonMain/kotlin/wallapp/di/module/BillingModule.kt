@@ -10,12 +10,7 @@ import wallapp.billing.InAppPurchaseRepository
 import wallapp.billing.InAppPurchaseRepositoryDefault
 import wallapp.billing.error.BillingErrorListener
 import wallapp.billing.error.BillingErrorListenerNoOp
-import wallapp.billing.revenuecat.RevenueCatInitializerDefault
-import wallapp.billing.revenuecat.RevenueCatInitializerNoOp
-import wallapp.billing.revenuecat.RevenueCatManager
-import wallapp.billing.revenuecat.RevenueCatManagerNoOp
-import wallapp.billing.revenuecat.RevenueCatUserManager
-import wallapp.billing.revenuecat.RevenueCatUserManagerNoOp
+
 import wallapp.di.Factory
 import wallapp.di.Lazy
 import wallapp.di.NamedScope

@@ -7,7 +7,6 @@ import kotlinx.serialization.json.Json
 /**
  * A unique identifier for a single purchase.
  * With Google Play, this is the orderId.
- * With RevenueCat, orderId is not exposed, so use a combination of data.
  */
 @SealedInterop.Enabled
 @Serializable
@@ -18,17 +17,6 @@ sealed class BillingPurchaseId {
     @Serializable
     data class BillingPurchaseIdPlay(
         val orderId: String,
-    ) : BillingPurchaseId() {
-
-        override val exportString: String
-            get() = Json.encodeToString(kotlinx.serialization.serializer(), this)
-    }
-
-    @Serializable
-    data class BillingPurchaseIdRevenueCat(
-        val productIdentifier: String,
-        val productPlanIdentifier: String?,
-        val originalPurchaseDateEpoch: Long,
     ) : BillingPurchaseId() {
 
         override val exportString: String
@@ -58,6 +46,19 @@ sealed class BillingPurchaseId {
     }
 
     override fun hashCode(): Int {
+        return this::class.hashCode()
+    }
+
+    companion object {
+
+        fun fromExportString(exportString: String): BillingPurchaseId {
+            return Json.decodeFromString(kotlinx.serialization.serializer(), exportString)
+        }
+    }
+}
+
+
+ide fun hashCode(): Int {
         return this::class.hashCode()
     }
 

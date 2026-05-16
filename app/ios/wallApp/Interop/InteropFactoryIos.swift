@@ -48,14 +48,6 @@ class InteropFactoryIos: InteropFactory {
         return NetworkStateNativeIos()
     }
     
-    func createRevenueCatManager() -> RevenueCatManager {
-        return RevenueCatManagerIosDefault()
-    }
-    
-    func createRevenueCatUserManager() -> RevenueCatUserManager {
-        return RevenueCatUserManagerIos()
-    }
-    
     func createRewardAdCoordinator() -> any RewardAdCoordinator {
         return RewardAdCoordinatorDefault.shared
     }

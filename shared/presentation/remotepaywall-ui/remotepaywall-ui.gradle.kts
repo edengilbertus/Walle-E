@@ -39,7 +39,7 @@ kotlin {
 
         androidMain {
             dependencies {
-                implementation(libs.revenuecat.purchases)
+
             }
         }
     }

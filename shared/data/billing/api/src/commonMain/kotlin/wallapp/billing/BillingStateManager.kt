@@ -43,19 +43,19 @@ class BillingStateManagerDefault : BillingStateManager {
     override fun onLoginError(code: Int, description: String) {
         Log.e("[BillingStateManager] onLoginError: $code, $description")
         _billingState.value = BillingState.Error.LoginError(code, description)
-        crashTracking.logNonFatalException(RuntimeException("RevenueCat login error: $description, code: $code"))
+        crashTracking.logNonFatalException(RuntimeException("Billing login error: $description, code: $code"))
     }
 
     override fun onLogoutError(code: Int, description: String) {
         Log.e("[BillingStateManager] onLogoutError: $code, $description")
         _billingState.value = BillingState.Error.LogoutError(code, description)
-        crashTracking.logNonFatalException(RuntimeException("RevenueCat logout error: $description, code: $code"))
+        crashTracking.logNonFatalException(RuntimeException("Billing logout error: $description, code: $code"))
     }
 
     override fun onRestorePurchasesError(code: Int?, description: String) {
         Log.e("[BillingStateManager] onRestorePurchasesError: $code, $description")
         _billingState.value = BillingState.Error.RestorePurchasesError(code, description)
-        crashTracking.logNonFatalException(RuntimeException("RevenueCat restore purchases error: $description, code: $code"))
+        crashTracking.logNonFatalException(RuntimeException("Billing restore purchases error: $description, code: $code"))
     }
 }
 

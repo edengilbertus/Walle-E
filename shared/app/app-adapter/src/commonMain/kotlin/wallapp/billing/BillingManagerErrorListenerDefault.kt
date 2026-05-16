@@ -14,7 +14,7 @@ class BillingManagerErrorListenerDefault(
 ) : BillingManagerErrorListener {
 
     override fun onBillingError(titleSuffix: String?, message: String) {
-        val titlePrefix = "RevenueCat Billing error"
+        val titlePrefix = "Billing error"
         val title = if (titleSuffix != null) {
             "$titlePrefix - $titleSuffix"
         } else {

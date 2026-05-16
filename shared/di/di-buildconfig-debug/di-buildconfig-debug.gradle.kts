@@ -37,7 +37,6 @@ kotlin {
                 implementation(project(":shared:data:ads-api"))
                 implementation(project(":shared:data:billing:api"))
                 implementation(project(":shared:data:billing:debug"))
-                implementation(project(":shared:data:billing:revenuecat"))
                 implementation(project(":shared:data:cloudmessaging-api"))
                 implementation(project(":shared:data:cloudmessaging-firebase"))
                 implementation(project(":shared:data:content"))

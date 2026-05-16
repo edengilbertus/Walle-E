@@ -24,7 +24,6 @@ kotlin {
                 implementation(project(":shared:core:viewmodel"))
                 implementation(project(":shared:data:account"))
                 implementation(project(":shared:data:ads-api"))
-                implementation(project(":shared:data:billing:revenuecat"))
                 implementation(project(":shared:data:privacymessaging-api"))
                 implementation(project(":shared:data:toolkit"))
                 implementation(project(":shared:data:wallpaper"))

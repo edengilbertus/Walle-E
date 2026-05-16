@@ -17,8 +17,6 @@ import wallapp.appvisibility.AppVisibility
 import wallapp.auth.firebase.FirebaseAuthManager
 import wallapp.auth.google.GoogleAuthManager
 import wallapp.billing.BillingManager
-import wallapp.billing.revenuecat.RevenueCatManager
-import wallapp.billing.revenuecat.RevenueCatUserManager
 import wallapp.content.network.repository.NetworkContentRepository
 import wallapp.coroutine.CoroutineContexts
 import wallapp.crashtracking.CrashTracking
@@ -150,8 +148,6 @@ interface FactoryBase {
     fun remotePaywallEventManager(scope: Scope): RemotePaywallEventManager
     fun remotePaywallEventRepository(scope: Scope): RemotePaywallEventRepository
     fun remotePaywallManager(scope: Scope): RemotePaywallManager
-    fun revenueCatManager(scope: Scope): RevenueCatManager
-    fun revenueCatUserManager(scope: Scope): RevenueCatUserManager
     fun rewardAdConfig(scope: Scope): RewardAdConfig
     fun rewardAdInternalNavigator(scope: Scope): RewardAdInternalNavigator
     fun rewardAdInternalPlaybackManager(scope: Scope): RewardAdInternalPlaybackManager

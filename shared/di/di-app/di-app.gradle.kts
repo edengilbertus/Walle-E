@@ -56,7 +56,6 @@ kotlin {
         androidMain {
             dependencies {
                 implementation(libs.koin.android)
-                implementation(project(":shared:data:billing:revenuecat"))
                 implementation(project(":shared:data:licensing-debug"))
                 implementation(project(":shared:data:remoteconfig-firebase"))
                 implementation(project(":shared:domain:billing-support"))

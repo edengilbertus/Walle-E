@@ -59,7 +59,6 @@ include(
     ":shared:data:billing:debug",
 //    ":shared:data:billing:google-play",
 //    ":shared:data:billing:google-play-debug",
-    ":shared:data:billing:revenuecat",
     ":shared:data:cloudmessaging-api",
     ":shared:data:cloudmessaging-firebase",
     ":shared:data:content",

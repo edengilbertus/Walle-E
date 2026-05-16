@@ -105,7 +105,6 @@ kotlin {
                 implementation(libs.firebase.storage)
                 implementation(libs.gms.play.services.auth)
 
-                implementation(project(":shared:data:billing:revenuecat"))
                 implementation(project(":shared:data:privacymessaging-google"))
 
                 implementation(libs.androidx.activity.compose)

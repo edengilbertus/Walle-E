@@ -29,11 +29,6 @@ import wallapp.auth.firebase.FirebaseAuthManager
 import wallapp.auth.firebase.FirebaseAuthManagerNoOp
 import wallapp.auth.google.GoogleAuthManager
 import wallapp.auth.google.GoogleAuthManagerNoOp
-import wallapp.billing.revenuecat.RevenueCatInitializerDefault
-import wallapp.billing.revenuecat.RevenueCatInitializerNoOp
-import wallapp.billing.revenuecat.RevenueCatPublicKeys
-import wallapp.billing.revenuecat.RevenueCatUserManager
-import wallapp.billing.revenuecat.RevenueCatUserManagerNoOp
 import wallapp.buildconfig.BuildConfig
 import wallapp.content.model.Id
 import wallapp.content.model.WallpaperDefaults
@@ -145,22 +140,6 @@ abstract class FactoryCommon : FactoryBase {
     @Suppress("unused")
     var useCompatibility: Boolean = true
 
-    protected fun canConfigureRevenueCat(scope: Scope): Boolean {
-        val devicePreferenceStorage = scope.get<DevicePreferenceStorage>()
-        if (devicePreferenceStorage.useDebugBillingManager.value) {
-            return false
-        }
-
-        val buildConfig = scope.get<BuildConfig>()
-        val publicApiKeyExists = RevenueCatPublicKeys.get(buildConfig.packageName) != null
-
-        return publicApiKeyExists && scope.isDefaultProcess
-    }
-
-    protected fun canConfigureRevenueCatPaywalls(scope: Scope): Boolean {
-        return canConfigureRevenueCat(scope)
-    }
-
     fun allSettings(scope: Scope) = AllSettings(
         listOf(
             scope.get(NamedScope.CacheFileMediaMap),
@@ -171,9 +150,7 @@ abstract class FactoryCommon : FactoryBase {
     )
 
     private fun commonModuleInitializers(scope: Scope): List<ModuleInitializer> {
-        return listOf(
-            revenueCatInitializer(scope)
-        )
+        return emptyList()
     }
 
     abstract fun platformModuleInitializers(scope: Scope): List<ModuleInitializer>
@@ -473,18 +450,6 @@ abstract class FactoryCommon : FactoryBase {
         return scope.get<RemoteEndpointsSpecRepositoryDefault>()
     }
 
-    private fun revenueCatInitializer(scope: Scope): ModuleInitializer {
-        return if (canConfigureRevenueCat(scope)) {
-            scope.get<RevenueCatInitializerDefault>()
-        } else {
-            RevenueCatInitializerNoOp
-        }
-    }
-
-    override fun revenueCatUserManager(scope: Scope): RevenueCatUserManager {
-        return RevenueCatUserManagerNoOp
-    }
-
     fun rewardAdPlaybackManagerDefault(scope: Scope): RewardAdPlaybackManagerDefault? {
         return rewardAdPlaybackManagerAdMob(scope)?.let {
             RewardAdPlaybackManagerDefault(
@@ -531,6 +496,35 @@ abstract class FactoryCommon : FactoryBase {
             WindowFrameManagerNoOp
         } else {
             WindowFrameManagerDefault(scope.get(), scope.get(NamedScope.CoroutineScopeMain))
+        }
+    }
+
+    override fun remoteApiEndpointRepository(scope: Scope): RemoteApiEndpointRepository {
+        return scope.get<RemoteApiEndpointRepositoryDefault>()
+    }
+
+    val Scope.isDefaultProcess: Boolean
+        get() = this.get<Process>().isDefaultProcess
+}
+lt(scope.get(), scope.get(NamedScope.CoroutineScopeMain))
+        }
+    }
+
+    override fun remoteApiEndpointRepository(scope: Scope): RemoteApiEndpointRepository {
+        return scope.get<RemoteApiEndpointRepositoryDefault>()
+    }
+
+    val Scope.isDefaultProcess: Boolean
+        get() = this.get<Process>().isDefaultProcess
+}
+ Scope): RemoteApiEndpointRepository {
+        return scope.get<RemoteApiEndpointRepositoryDefault>()
+    }
+
+    val Scope.isDefaultProcess: Boolean
+        get() = this.get<Process>().isDefaultProcess
+}
+lt(scope.get(), scope.get(NamedScope.CoroutineScopeMain))
         }
     }
 

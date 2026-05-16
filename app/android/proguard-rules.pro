@@ -66,8 +66,6 @@
 # Billing-related warning
 -dontwarn org.slf4j.impl.StaticLoggerBinder
 
-# RevenueCat
--keep class com.revenuecat.purchases.** { *; }
 
 -keep class wallapp.userprofile.UserProfileFlag { *; }
 -keep class wallapp.userprofile.UserProfileLocal { *; }

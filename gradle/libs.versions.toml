@@ -92,7 +92,6 @@ precompose = "1.6.0"
 processPhoenix = "2.2.0"
 retrofit = "2.9.0"
 retrofitMock = "2.9.0"
-revenueCatAndroid = "8.10.2"
 robolectric = "4.11.1"
 seikoImageLoader = "1.8.1"
 skieAnnotations = "0.9.3"
@@ -261,7 +260,6 @@ profile_installer = { module = "androidx.profileinstaller:profileinstaller", ver
 retrofit2_converter_gson = { module = "com.squareup.retrofit2:converter-gson", version.ref = "retrofit" }
 retrofit2_retrofit = { module = "com.squareup.retrofit2:retrofit", version.ref = "retrofit" }
 retrofit2_retrofit_mock = { module = "com.squareup.retrofit2:retrofit-mock", version.ref = "retrofitMock" }
-revenuecat_purchases = { module = "com.revenuecat.purchases:purchases", version.ref = "revenueCatAndroid" }
 robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
 seiko_imageloader = { module = "io.github.qdsfdhvh:image-loader", version.ref = "seikoImageLoader" }
 seiko_imageloader_extension_imageio = { module = "io.github.qdsfdhvh:image-loader-extension-imageio", version.ref = "seikoImageLoader" }

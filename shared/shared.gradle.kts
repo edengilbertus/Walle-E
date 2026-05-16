@@ -111,7 +111,6 @@ kotlin {
                 export(project(":shared:data:account-signin"))
                 export(project(":shared:data:ads-api"))
                 export(project(":shared:data:billing:api"))
-                export(project(":shared:data:billing:revenuecat"))
                 export(project(":shared:data:content-model"))
                 export(project(":shared:data:deeplink"))
                 export(project(":shared:data:privacymessaging-api"))
