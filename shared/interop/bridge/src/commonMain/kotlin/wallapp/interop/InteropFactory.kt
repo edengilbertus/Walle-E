@@ -3,8 +3,6 @@ package wallapp.interop
 import wallapp.ads.AdUnitIds
 import wallapp.ads.reward.RewardAdCoordinator
 import wallapp.auth.google.GoogleAuthCoordinatorForIos
-import wallapp.billing.revenuecat.RevenueCatManager
-import wallapp.billing.revenuecat.RevenueCatUserManager
 import wallapp.buildconfig.BuildConfig
 import wallapp.download.FirebaseStorageDownloadCoordinatorIos
 import wallapp.download.UrlDownloadCoordinatorForIos
@@ -30,8 +28,6 @@ interface InteropFactory {
     fun createInAppBrowserDelegate(): InAppBrowserDelegate
     fun createNetworkStateNative(): NetworkStateNative
     fun createPrivacyMessagingManagerDelegate(): PrivacyMessagingManagerDelegateIos
-    fun createRevenueCatManager(): RevenueCatManager
-    fun createRevenueCatUserManager(): RevenueCatUserManager
     fun createRewardAdCoordinator(): RewardAdCoordinator
     fun createSystemPhotoPicker(): SystemPhotoPicker
     fun createUIKitFactory(): UIKitFactory
