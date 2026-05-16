@@ -58,16 +58,3 @@ sealed class BillingPurchaseId {
 }
 
 
-ide fun hashCode(): Int {
-        return this::class.hashCode()
-    }
-
-    companion object {
-
-        fun fromExportString(exportString: String): BillingPurchaseId {
-            return Json.decodeFromString(kotlinx.serialization.serializer(), exportString)
-        }
-    }
-}
-
-
