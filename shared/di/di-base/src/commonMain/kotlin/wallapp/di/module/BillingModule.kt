@@ -38,11 +38,5 @@ val BillingModule = module {
     single<PurchasableRepository> { Factory.purchasableRepository(this) }
     single<PurchasableRepositoryDefault> { PurchasableRepositoryDefault(get(), get(), get(), get(), get(NamedScope.CoroutineScopeIo)) }
     single<PurchaseManager> { PurchaseManagerDefault(get(), get(), get()) }
-    single<RevenueCatInitializerDefault> { RevenueCatInitializerDefault(get(), get(), get(), get(), get(), get(NamedScope.CoroutineScopeMain)) }
-    single<RevenueCatInitializerNoOp> { RevenueCatInitializerNoOp }
-    single<RevenueCatManager> { Factory.revenueCatManager(this) }
-    single<RevenueCatManagerNoOp> { RevenueCatManagerNoOp }
-    single<RevenueCatUserManager> { Factory.revenueCatUserManager(this) }
-    single<RevenueCatUserManagerNoOp> { RevenueCatUserManagerNoOp }
 //    single<BillingVerifierPlayClient> { BillingVerifierPlayClient(get()) }
 }

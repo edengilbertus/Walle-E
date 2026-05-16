@@ -517,21 +517,3 @@ lt(scope.get(), scope.get(NamedScope.CoroutineScopeMain))
     val Scope.isDefaultProcess: Boolean
         get() = this.get<Process>().isDefaultProcess
 }
- Scope): RemoteApiEndpointRepository {
-        return scope.get<RemoteApiEndpointRepositoryDefault>()
-    }
-
-    val Scope.isDefaultProcess: Boolean
-        get() = this.get<Process>().isDefaultProcess
-}
-lt(scope.get(), scope.get(NamedScope.CoroutineScopeMain))
-        }
-    }
-
-    override fun remoteApiEndpointRepository(scope: Scope): RemoteApiEndpointRepository {
-        return scope.get<RemoteApiEndpointRepositoryDefault>()
-    }
-
-    val Scope.isDefaultProcess: Boolean
-        get() = this.get<Process>().isDefaultProcess
-}
