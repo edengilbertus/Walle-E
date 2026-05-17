@@ -152,6 +152,9 @@ import wallapp.remotepaywall.RemotePaywallEventManagerDefault
 import wallapp.remotepaywall.RemotePaywallEventManagerDemo
 import wallapp.remotepaywall.RemotePaywallEventRepository
 import wallapp.remotepaywall.RemotePaywallEventRepositoryNoOp
+import wallapp.remotepaywall.RemotePaywallInitializer
+import wallapp.remotepaywall.RemotePaywallManager
+import wallapp.remotepaywall.RemotePaywallManagerNoOp
 
 import wallapp.runmode.isApp
 import wallapp.runmode.isNotApp
@@ -309,9 +312,7 @@ object FactoryAndroid : FactoryCommon() {
     }
 
     override fun billingManager(scope: Scope): BillingManager {
-        } else {
-            scope.get<BillingManager>(NamedScope.BillingManagerFallback)
-        }
+        return scope.get<BillingManager>(NamedScope.BillingManagerFallback)
     }
 
     override fun cacheFileMediaMapSettings(scope: Scope): Settings {
@@ -675,21 +676,16 @@ object FactoryAndroid : FactoryCommon() {
     }
 
     override fun remotePaywallManager(scope: Scope): RemotePaywallManager {
-        } else {
-            RemotePaywallManagerNoOp
-        }
+        return RemotePaywallManagerNoOp
     }
 
     override fun remotePaywallEventManager(scope: Scope): RemotePaywallEventManager {
-            scope.get<RemotePaywallEventManagerDefault>()
-        } else {
-            RemotePaywallEventManagerDemo(
-                scope.get(),
-                scope.get(),
-                scope.get(),
-                scope.get(NamedScope.CoroutineScopeMain)
-            )
-        }
+        return RemotePaywallEventManagerDemo(
+            scope.get(),
+            scope.get(),
+            scope.get(),
+            scope.get(NamedScope.CoroutineScopeMain)
+        )
     }
 
     override fun remotePaywallEventRepository(scope: Scope): RemotePaywallEventRepository {
@@ -803,31 +799,4 @@ object FactoryAndroid : FactoryCommon() {
             scope.get<WindowFrameManagerAndroid>()
         }
     }
-}
-}: WallpaperImageCache {
-        return WallpaperImageCacheAndroid(scope.get(), scope.get(), scope.get(NamedScope.CoroutineScopeIo), scope.get())
-    }
-
-    override fun windowFrameManager(scope: Scope): WindowFrameManager {
-        return if (runMode.isNotApp) {
-            WindowFrameManagerNoOp
-        } else {
-            scope.get<WindowFrameManagerAndroid>()
-        }
-    }
-}
-}}
-}: WallpaperImageCache {
-        return WallpaperImageCacheAndroid(scope.get(), scope.get(), scope.get(NamedScope.CoroutineScopeIo), scope.get())
-    }
-
-    override fun windowFrameManager(scope: Scope): WindowFrameManager {
-        return if (runMode.isNotApp) {
-            WindowFrameManagerNoOp
-        } else {
-            scope.get<WindowFrameManagerAndroid>()
-        }
-    }
-}
-}}
 }
